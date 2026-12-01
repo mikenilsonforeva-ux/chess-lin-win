@@ -1,0 +1,21 @@
+# Юнит-тесты (Catch2 v3 + CTest). Все test_*.cpp собираются в один исполняемый файл;
+# в следующих частях просто добавляются новые файлы test_perft.cpp, test_fen.cpp и т.д.
+find_package(Catch2 3 QUIET)
+if(NOT Catch2_FOUND)
+    # Нет системного Catch2 (Windows / Ubuntu без catch2-пакета) -> скачиваем.
+    # На Ubuntu 24.04 можно вместо этого: sudo apt install catch2
+    include(FetchContent)
+    FetchContent_Declare(Catch2
+        GIT_REPOSITORY https://github.com/catchorg/Catch2.git
+        GIT_TAG        v3.5.2)
+    FetchContent_MakeAvailable(Catch2)
+    list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
+endif()
+
+file(GLOB CHESS_TEST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test_*.cpp")
+
+add_executable(chess_tests ${CHESS_TEST_SOURCES})
+target_link_libraries(chess_tests PRIVATE chess_lib Catch2::Catch2WithMain)
+
+include(Catch)
+catch_discover_tests(chess_tests)

@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>pieces/classic/wK.svg</file>
+        <file>pieces/classic/wP.svg</file>
+        <file>icons/app.svg</file>
+    </qresource>
+    <!-- Локализация (:/i18n/chess_*.qm) добавляется автоматически
+         командой qt_add_translations() в CMakeLists.txt. -->
+</RCC>
