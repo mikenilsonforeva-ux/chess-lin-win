@@ -32,4 +32,19 @@
         <translation>Шахматы ChessQt %1 — кроссплатформенная игра (Qt %2).</translation>
     </message>
 </context>
+<context>
+    <name>chess::BuiltinEngine</name>
+    <message>
+        <source>Built-in engine</source>
+        <translation>Встроенный движок</translation>
+    </message>
+    <message>
+        <source>Invalid position: %1</source>
+        <translation>Некорректная позиция: %1</translation>
+    </message>
+    <message>
+        <source>Illegal move in position: %1</source>
+        <translation>Недопустимый ход в позиции: %1</translation>
+    </message>
+</context>
 </TS>
