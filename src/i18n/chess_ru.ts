@@ -47,4 +47,165 @@
         <translation>Недопустимый ход в позиции: %1</translation>
     </message>
 </context>
+<context>
+    <name>chess::UciEngine</name>
+    <message>
+        <source>Engine path is empty</source>
+        <translation>Путь к движку не задан</translation>
+    </message>
+    <message>
+        <source>File not found: %1</source>
+        <translation>Файл не найден: %1</translation>
+    </message>
+    <message>
+        <source>Not a file: %1</source>
+        <translation>Это не файл: %1</translation>
+    </message>
+    <message>
+        <source>File is not executable: %1</source>
+        <translation>Файл не является исполняемым: %1</translation>
+    </message>
+    <message>
+        <source>Could not start engine: %1</source>
+        <translation>Не удалось запустить движок: %1</translation>
+    </message>
+    <message>
+        <source>crashed</source>
+        <translation>аварийно завершился</translation>
+    </message>
+    <message>
+        <source>exit code %1</source>
+        <translation>код завершения %1</translation>
+    </message>
+</context>
+<context>
+    <name>chess::EngineManager</name>
+    <message>
+        <source>Built-in engine</source>
+        <translation>Встроенный движок</translation>
+    </message>
+    <message>
+        <source>Engine is not found in the list; the built-in engine is used</source>
+        <translation>Движок не найден в списке, используется встроенный</translation>
+    </message>
+    <message>
+        <source>the built-in engine is used</source>
+        <translation>используется встроенный движок</translation>
+    </message>
+</context>
+<context>
+    <name>chess::EngineSettingsDialog</name>
+    <message>
+        <source>Engines</source>
+        <translation>Движки</translation>
+    </message>
+    <message>
+        <source>Built-in engine</source>
+        <translation>Встроенный движок</translation>
+    </message>
+    <message>
+        <source>External UCI engines</source>
+        <translation>Внешние UCI-движки</translation>
+    </message>
+    <message>
+        <source>Level:</source>
+        <translation>Уровень:</translation>
+    </message>
+    <message>
+        <source>Move time limit (0 = by level):</source>
+        <translation>Лимит времени на ход (0 = по уровню):</translation>
+    </message>
+    <message>
+        <source>Add…</source>
+        <translation>Добавить…</translation>
+    </message>
+    <message>
+        <source>Edit…</source>
+        <translation>Изменить…</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Move up</source>
+        <translation>Вверх</translation>
+    </message>
+    <message>
+        <source>Move down</source>
+        <translation>Вниз</translation>
+    </message>
+    <message>
+        <source>Auto-detect</source>
+        <translation>Автопоиск</translation>
+    </message>
+    <message>
+        <source>Test connection</source>
+        <translation>Проверить соединение</translation>
+    </message>
+    <message>
+        <source>Engine for play:</source>
+        <translation>Движок для игры:</translation>
+    </message>
+    <message>
+        <source>Engine for analysis:</source>
+        <translation>Движок для анализа:</translation>
+    </message>
+    <message>
+        <source>Depth up to %1, up to %2 ms per move, noise ±%3 cp</source>
+        <translation>Глубина до %1, до %2 мс на ход, шум ±%3 сп</translation>
+    </message>
+    <message>
+        <source>, blunders %1%</source>
+        <translation>, зевки %1%</translation>
+    </message>
+    <message>
+        <source>Select UCI engine executable</source>
+        <translation>Выберите исполняемый файл UCI-движка</translation>
+    </message>
+    <message>
+        <source>Engine name</source>
+        <translation>Название движка</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Название:</translation>
+    </message>
+    <message>
+        <source>Engine path</source>
+        <translation>Путь к движку</translation>
+    </message>
+    <message>
+        <source>Executable path:</source>
+        <translation>Путь к исполняемому файлу:</translation>
+    </message>
+    <message>
+        <source>Engine arguments</source>
+        <translation>Аргументы движка</translation>
+    </message>
+    <message>
+        <source>Command line arguments (optional):</source>
+        <translation>Аргументы командной строки (необязательно):</translation>
+    </message>
+    <message>
+        <source>Engines found: %1</source>
+        <translation>Найдено движков: %1</translation>
+    </message>
+    <message>
+        <source>No new engines found. Use "Add…" to select an executable manually.</source>
+        <translation>Новых движков не найдено. Выберите файл вручную через «Добавить…».</translation>
+    </message>
+    <message>
+        <source>Connecting…</source>
+        <translation>Подключение…</translation>
+    </message>
+    <message>
+        <source>Connected: %1%2 (%3 options)</source>
+        <translation>Подключено: %1%2 (опций: %3)</translation>
+    </message>
+    <message>
+        <source>Engine did not respond in time</source>
+        <translation>Движок не ответил вовремя</translation>
+    </message>
+</context>
 </TS>
