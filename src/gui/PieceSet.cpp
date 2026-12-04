@@ -3,6 +3,7 @@
 #include "config/AppPaths.h"
 #include "config/Logging.h"
 
+#include <QDir>
 #include <QFile>
 #include <QFont>
 #include <QImage>
@@ -14,7 +15,17 @@ namespace chess {
 
 namespace {
 constexpr int kMaxCachedPixmaps = 256;
+
+/** Что реально лежит во встроенных ресурсах — для диагностики «нет фигур». */
+QString describeResources()
+{
+    auto list = [](const QString &dir) {
+        return QDir(dir).entryList(QDir::AllEntries | QDir::NoDotAndDotDot).join(QLatin1Char(','));
+    };
+    return QStringLiteral("embedded resources: ':/' = [%1]; ':/pieces' = [%2]; ':/pieces/classic' = [%3]")
+        .arg(list(QStringLiteral(":/")), list(QStringLiteral(":/pieces")), list(QStringLiteral(":/pieces/classic")));
 }
+} // namespace
 
 QStringList PieceSet::availableSets()
 {
@@ -96,6 +107,7 @@ PieceSet::PieceSet(const QString &name) : m_name(normalized(name))
     if (name != m_name)
         qCWarning(lcGui) << "unknown piece set" << name << "- using" << m_name;
 
+    bool resourcesDescribed = false;
     for (int c = 0; c < 2; ++c) {
         for (int t = Pawn; t <= King; ++t) {
             const Piece p = makePiece(Color(c), PieceType(t));
@@ -115,6 +127,23 @@ PieceSet::PieceSet(const QString &name) : m_name(normalized(name))
                     continue;
                 msg = QStringLiteral("piece %1 (%2): %3 [%4]").arg(fileName(p), m_name, why2, builtin);
             }
+            if (!resourcesDescribed) {
+                resourcesDescribed = true;
+                qCCritical(lcGui).noquote() << msg;
+                qCCritical(lcGui).noquote() << describeResources();
+            }
+#ifdef CHESS_SOURCE_DIR
+            // Запасной путь для запуска из каталога сборки: исходники рядом, а ресурсы в exe не попали.
+            {
+                const QString devPath = QStringLiteral(CHESS_SOURCE_DIR "/resources/") + rel;
+                QString why3;
+                if (tryLoad(p, devPath, &why3)) {
+                    qCWarning(lcGui).noquote() << "piece" << fileName(p) << "loaded from the source tree" << devPath
+                                               << "- the resources are NOT embedded in the executable (check app.qrc/AUTORCC)";
+                    continue;
+                }
+            }
+#endif
             qCCritical(lcGui).noquote() << msg << "- using a placeholder glyph";
             m_problems << msg;
         }

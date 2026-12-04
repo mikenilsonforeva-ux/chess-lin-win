@@ -14,8 +14,11 @@ endif()
 
 file(GLOB CHESS_TEST_SOURCES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/test_*.cpp")
 
+# QSignalSpy (test_config.cpp) живёт в Qt6::Test (пакет qt6-base-dev).
+find_package(Qt6 REQUIRED COMPONENTS Test)
+
 add_executable(chess_tests ${CHESS_TEST_SOURCES})
-target_link_libraries(chess_tests PRIVATE chess_lib Catch2::Catch2WithMain)
+target_link_libraries(chess_tests PRIVATE chess_lib Qt6::Test Catch2::Catch2WithMain)
 
 include(Catch)
 catch_discover_tests(chess_tests)

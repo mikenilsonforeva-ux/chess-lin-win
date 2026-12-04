@@ -37,6 +37,8 @@ target_include_directories(chess_lib PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(chess_lib PUBLIC
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Svg Qt6::SvgWidgets)
 target_compile_definitions(chess_lib PUBLIC CHESS_VERSION_STR="${PROJECT_VERSION}")
+# Запасной путь к SVG при запуске из каталога сборки (см. PieceSet.cpp); в установке не используется.
+target_compile_definitions(chess_lib PRIVATE CHESS_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
 
 if(MSVC)
     target_compile_options(chess_lib PUBLIC /W4 /permissive- /utf-8)

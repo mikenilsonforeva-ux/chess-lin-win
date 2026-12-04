@@ -183,24 +183,24 @@ void MainWindow::buildUi()
 void MainWindow::buildMenus()
 {
     m_gameMenu = menuBar()->addMenu(QString());
-    m_newAction = m_gameMenu->addAction(QString(), this, &MainWindow::newGameDialog, QKeySequence::New);
-    m_openAction = m_gameMenu->addAction(QString(), this, &MainWindow::openPgn, QKeySequence::Open);
-    m_saveAction = m_gameMenu->addAction(QString(), this, &MainWindow::savePgn, QKeySequence::Save);
+    m_newAction = m_gameMenu->addAction(QString(), QKeySequence::New, this, &MainWindow::newGameDialog);
+    m_openAction = m_gameMenu->addAction(QString(), QKeySequence::Open, this, &MainWindow::openPgn);
+    m_saveAction = m_gameMenu->addAction(QString(), QKeySequence::Save, this, &MainWindow::savePgn);
     m_gameMenu->addSeparator();
-    m_undoAction = m_gameMenu->addAction(QString(), this, [this] { m_controller->undo(); }, QKeySequence::Undo);
-    m_redoAction = m_gameMenu->addAction(QString(), this, [this] { m_controller->redo(); }, QKeySequence::Redo);
+    m_undoAction = m_gameMenu->addAction(QString(), QKeySequence::Undo, this, [this] { m_controller->undo(); });
+    m_redoAction = m_gameMenu->addAction(QString(), QKeySequence::Redo, this, [this] { m_controller->redo(); });
     m_resignAction = m_gameMenu->addAction(QString(), this, [this] { m_controller->resign(); });
     m_drawAction = m_gameMenu->addAction(QString(), this, [this] { m_controller->offerDraw(); });
-    m_flipAction = m_gameMenu->addAction(QString(), this, &MainWindow::flipBoard, QKeySequence(Qt::Key_F));
+    m_flipAction = m_gameMenu->addAction(QString(), QKeySequence(Qt::Key_F), this, &MainWindow::flipBoard);
     m_gameMenu->addSeparator();
-    m_quitAction = m_gameMenu->addAction(QString(), this, [] { QApplication::quit(); }, QKeySequence::Quit);
+    m_quitAction = m_gameMenu->addAction(QString(), QKeySequence::Quit, this, [] { QApplication::quit(); });
 
     m_settingsMenu = menuBar()->addMenu(QString());
     m_uiSettingsAction = m_settingsMenu->addAction(QString(), this, &MainWindow::showSettings);
     m_engineSettingsAction = m_settingsMenu->addAction(QString(), this, &MainWindow::showEngineSettings);
 
     m_analysisMenu = menuBar()->addMenu(QString());
-    m_hintAction = m_analysisMenu->addAction(QString(), this, [this] { m_controller->requestHint(); }, QKeySequence(Qt::Key_H));
+    m_hintAction = m_analysisMenu->addAction(QString(), QKeySequence(Qt::Key_H), this, [this] { m_controller->requestHint(); });
     m_liveAction = m_analysisMenu->addAction(QString());
     m_liveAction->setCheckable(true);
     connect(m_liveAction, &QAction::toggled, this, [this](bool on) {
