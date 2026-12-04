@@ -16,6 +16,7 @@ class QAction;
 class QLabel;
 class QMenu;
 class QPushButton;
+class QToolBar;
 
 namespace chess {
 
@@ -76,6 +77,7 @@ private:
     QLabel *m_infoLabel = nullptr;
     QPushButton *m_first = nullptr, *m_prev = nullptr, *m_next = nullptr, *m_last = nullptr;
 
+    QToolBar *m_toolBar = nullptr;
     QMenu *m_gameMenu = nullptr, *m_settingsMenu = nullptr, *m_analysisMenu = nullptr, *m_helpMenu = nullptr;
     QAction *m_newAction = nullptr, *m_openAction = nullptr, *m_saveAction = nullptr;
     QAction *m_undoAction = nullptr, *m_redoAction = nullptr, *m_resignAction = nullptr, *m_drawAction = nullptr;

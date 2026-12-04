@@ -243,6 +243,10 @@
         <source>Your color:</source>
         <translation type="unfinished">Your color:</translation>
     </message>
+    <message>
+        <source>Toolbar</source>
+        <translation type="unfinished">Toolbar</translation>
+    </message>
 </context>
 <context>
     <name>chess::BuiltinEngine</name>

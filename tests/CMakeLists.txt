@@ -19,3 +19,10 @@ target_link_libraries(chess_tests PRIVATE chess_lib Catch2::Catch2WithMain)
 
 include(Catch)
 catch_discover_tests(chess_tests)
+
+# Полнота переводов: каждая tr()-строка есть в chess_ru.ts/chess_en.ts (нужен Python 3).
+find_package(Python3 QUIET COMPONENTS Interpreter)
+if(Python3_Interpreter_FOUND)
+    add_test(NAME translations_complete
+             COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_translations.py)
+endif()

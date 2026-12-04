@@ -1,5 +1,6 @@
 #include "gui/PieceSet.h"
 
+#include "config/AppPaths.h"
 #include "config/Logging.h"
 
 #include <QPainter>
@@ -33,7 +34,8 @@ PieceSet::PieceSet(const QString &name) : m_name(normalized(name))
     for (int c = 0; c < 2; ++c) {
         for (int t = Pawn; t <= King; ++t) {
             const Piece p = makePiece(Color(c), PieceType(t));
-            const QString path = QStringLiteral(":/pieces/%1/%2.svg").arg(m_name, fileName(p));
+            // Файл рядом с exe (resources/pieces/...) имеет приоритет над встроенным ресурсом.
+            const QString path = AppPaths::resolveResource(QStringLiteral("pieces/%1/%2.svg").arg(m_name, fileName(p)));
             auto r = std::make_unique<QSvgRenderer>(path);
             if (!r->isValid())
                 qCWarning(lcGui) << "invalid piece SVG:" << path;

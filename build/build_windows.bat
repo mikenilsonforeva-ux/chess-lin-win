@@ -55,7 +55,9 @@ ctest --test-dir build\windows-msvc -C %CONFIG% --output-on-failure || goto :fai
 if /I "%DEPLOY%"=="deploy" (
     echo === windeployqt ===
     "%QT_ROOT%\bin\windeployqt.exe" %DEPLOY_FLAG% --no-translations "%OUT%\chess_app.exe" || goto :fail
-    echo Done: %OUT%\chess_app.exe  ^(Qt libraries deployed next to the exe^)
+    echo === Portable zip ===
+    powershell -NoProfile -Command "Compress-Archive -Force -Path '%OUT%\*' -DestinationPath 'build\ChessQt-windows-x64.zip'" || goto :fail
+    echo Done: %OUT%\chess_app.exe and build\ChessQt-windows-x64.zip
 ) else (
     echo Done: %OUT%\chess_app.exe  ^(run "build\build_windows.bat %CONFIG% deploy" to bundle Qt DLLs^)
 )

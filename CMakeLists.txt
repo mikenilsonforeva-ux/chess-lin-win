@@ -67,6 +67,11 @@ qt_add_translations(chess_app
 # --- Установка --------------------------------------------------------------
 include(GNUInstallDirs)
 install(TARGETS chess_app RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+if(UNIX AND NOT APPLE)
+    # Нужно для AppImage и обычной установки в /usr.
+    install(FILES packaging/chessqt.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES packaging/chessqt.svg DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/scalable/apps)
+endif()
 
 # --- Тесты ------------------------------------------------------------------
 if(CHESS_BUILD_TESTS)

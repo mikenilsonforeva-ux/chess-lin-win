@@ -243,6 +243,10 @@
         <source>Your color:</source>
         <translation>Ваш цвет:</translation>
     </message>
+    <message>
+        <source>Toolbar</source>
+        <translation>Панель инструментов</translation>
+    </message>
 </context>
 <context>
     <name>chess::BuiltinEngine</name>

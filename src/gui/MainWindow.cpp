@@ -32,6 +32,7 @@
 #include <QShortcut>
 #include <QSignalBlocker>
 #include <QStatusBar>
+#include <QToolBar>
 #include <QTextStream>
 #include <QVBoxLayout>
 
@@ -216,6 +217,21 @@ void MainWindow::buildMenus()
 
     m_helpMenu = menuBar()->addMenu(QString());
     m_aboutAction = m_helpMenu->addAction(QString(), this, &MainWindow::showAbout);
+
+    // Панель инструментов: те же действия, что и в меню.
+    m_toolBar = addToolBar(QString());
+    m_toolBar->setObjectName(QStringLiteral("mainToolBar"));
+    m_toolBar->setMovable(false);
+    m_toolBar->addAction(m_newAction);
+    m_toolBar->addSeparator();
+    m_toolBar->addAction(m_undoAction);
+    m_toolBar->addAction(m_redoAction);
+    m_toolBar->addSeparator();
+    m_toolBar->addAction(m_hintAction);
+    m_toolBar->addAction(m_liveAction);
+    m_toolBar->addAction(m_analyzeAction);
+    m_toolBar->addSeparator();
+    m_toolBar->addAction(m_flipAction);
 }
 
 void MainWindow::retranslateUi()
@@ -240,6 +256,7 @@ void MainWindow::retranslateUi()
     m_analyzeAction->setText(tr("Analyze &game"));
     m_helpMenu->setTitle(tr("&Help"));
     m_aboutAction->setText(tr("&About"));
+    m_toolBar->setWindowTitle(tr("Toolbar"));
     updateStatusLabels();
     refreshView();
 }

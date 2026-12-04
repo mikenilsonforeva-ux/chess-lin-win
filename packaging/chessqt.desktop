@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=ChessQt
+Name[ru]=ChessQt — Шахматы
+Comment=Chess with built-in and UCI engines
+Comment[ru]=Шахматы со встроенным и внешними UCI-движками
+Exec=chess_app
+Icon=chessqt
+Categories=Game;BoardGame;
+Terminal=false
