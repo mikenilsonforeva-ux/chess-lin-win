@@ -14,13 +14,14 @@
 #include "gui/PieceSet.h"
 
 #include <QGraphicsView>
+#include <QStringList>
 
 #include <array>
 #include <map>
 #include <memory>
 
 class QGraphicsScene;
-class QGraphicsSvgItem;
+class QGraphicsPixmapItem;
 class QGraphicsRectItem;
 class QGraphicsPathItem;
 class QGraphicsSimpleTextItem;
@@ -50,6 +51,11 @@ public:
     void setShowCoordinates(bool on);
     void setAnimationEnabled(bool on) { m_animate = on; }
 
+    /** Проблемы загрузки текущего набора фигур (пусто — всё хорошо). */
+    QStringList pieceSetProblems() const { return m_pieces ? m_pieces->problems() : QStringList(); }
+    /** Сколько фигур сейчас на сцене (для самопроверки и тестов). */
+    int pieceItemCount() const;
+
     /** Стрелка-подсказка (Move() — убрать). */
     void setHint(Move m);
     /** Служебное: выбранная клетка (для тестов/подсветки). */
@@ -78,6 +84,9 @@ private:
 
     void buildStaticItems();
     void rebuildPieces();
+    /** Подгоняет растр фигур под текущий масштаб вида (чёткость при любом размере окна). */
+    void applyPieceResolution();
+    int piecePixelSize() const;
     void layoutCoordinates();
     void updateHighlights();
     void updateArrow();
@@ -101,7 +110,7 @@ private:
 
     std::array<QGraphicsRectItem *, 64> m_squares{};
     std::array<QGraphicsSimpleTextItem *, 16> m_coords{};
-    std::array<QGraphicsSvgItem *, 64> m_pieceItems{};
+    std::array<QGraphicsPixmapItem *, 64> m_pieceItems{};
     std::vector<QGraphicsItem *> m_overlays; ///< подсветки и точки допустимых ходов
     QGraphicsPathItem *m_arrow = nullptr;
     std::vector<QVariantAnimation *> m_animations;
@@ -114,7 +123,7 @@ private:
 
     Square m_selected = kNoSquare;
     Square m_dragFrom = kNoSquare;
-    QGraphicsSvgItem *m_dragItem = nullptr;
+    QGraphicsPixmapItem *m_dragItem = nullptr;
     bool m_dragMoved = false;
     bool m_selectedBeforePress = false;
     bool m_suppressAnim = false; ///< ход сделан перетаскиванием — фигура уже на месте

@@ -26,3 +26,13 @@ if(Python3_Interpreter_FOUND)
     add_test(NAME translations_complete
              COMMAND ${Python3_EXECUTABLE} ${PROJECT_SOURCE_DIR}/tools/check_translations.py)
 endif()
+
+# GUI-тесты фигур и доски: свой main с QApplication (платформа offscreen), ресурсы app.qrc
+# подключаются прямо к тестовому exe — проверяется именно встроенный QRC.
+add_executable(chess_gui_tests
+    gui/gui_main.cpp
+    gui/test_pieces_gui.cpp
+    ${PROJECT_SOURCE_DIR}/resources/app.qrc)
+target_link_libraries(chess_gui_tests PRIVATE chess_lib Catch2::Catch2)
+add_test(NAME gui_tests COMMAND chess_gui_tests)
+set_tests_properties(gui_tests PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")

@@ -15,10 +15,10 @@ SHAPES = {
           '<path d="M15.5 36 C15.5 28 19 25 20 19.5 h5 c1 5.5 4.5 8.5 4.5 16.5 z"/>'],
     "R": [BASE, '<path d="M12.5 9 h5 v3 h3 v-3 h4 v3 h3 v-3 h5 v9 l-3.5 3 v11 l3.5 3.5 v1.5 h-21 v-1.5 l3.5 -3.5 v-11 l-3.5 -3 z"/>'],
     "N": [BASE, '<path d="M13 36 C13 28 16 24.5 20.5 21 C17 21 14.5 23.5 11 25.5 L9.5 21.5 C12 17.5 15 14 17 10.5 L19.5 7 L21.5 10.5 C29 10.5 34.5 16.5 34.5 27 L34.5 36 z"/>',
-          '<circle cx="19" cy="15" r="1.4" class="d"/>'],
+          '<circle cx="19" cy="15" r="1.4" fill="@D@" stroke="none"/>'],
     "B": [BASE, '<circle cx="22.5" cy="7" r="2.6"/>',
           '<path d="M22.5 9.5 C29 14 30 20 25.5 24.5 C28.5 27 29.5 31 29 36 h-13 c-.5 -5 .5 -9 3.5 -11.5 C15 20 16 14 22.5 9.5 z"/>',
-          '<path d="M22.5 14 v6 M19.5 17 h6" class="d s"/>'],
+          '<path d="M22.5 14 v6 M19.5 17 h6" fill="none" stroke="@D@" stroke-width="1.4" stroke-linecap="round"/>'],
     "Q": [BASE, '<path d="M11.5 35.5 L8.5 14 L16.5 24 L19 10.5 L22.5 23 L26 10.5 L28.5 24 L36.5 14 L33.5 35.5 z"/>',
           '<circle cx="8.5" cy="12.5" r="2.4"/><circle cx="19" cy="9" r="2.4"/><circle cx="26" cy="9" r="2.4"/><circle cx="36.5" cy="12.5" r="2.4"/>'],
     "K": [BASE, '<path d="M13.5 35.5 C13.5 27 17.5 23 22.5 23 C27.5 23 31.5 27 31.5 35.5 z"/>',
@@ -49,13 +49,13 @@ def svg(set_name, color, letter):
         body = MINIMAL[letter]
         extra = ""
     else:
-        body = "".join(SHAPES[letter])
-        extra = (f'.d{{fill:{detail};stroke:none}} .s{{fill:none;stroke:{detail};stroke-width:1.4;stroke-linecap:round}}')
+        body = "".join(SHAPES[letter]).replace("@D@", detail)
+        extra = ""
+
     deco = ""
     if set_name == "merida":
         deco = f'<g fill="none" stroke="{stroke}" stroke-width="0.6" opacity="0.5"><path d="M13 37.5 h19"/></g>'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="45" height="45">'
-            f'<style>{extra}</style>'
             f'<g fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round">{body}</g>{deco}</svg>\n')
 
 def main():

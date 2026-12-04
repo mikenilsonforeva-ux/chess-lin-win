@@ -527,6 +527,8 @@ void MainWindow::applyBoardSettings()
     m_board->setPieceSet(m_settings.pieceSet());
     m_board->setShowCoordinates(m_settings.showCoordinates());
     m_board->setAnimationEnabled(m_settings.animationEnabled());
+    if (!m_board->pieceSetProblems().isEmpty())
+        showMessage(tr("Some piece images could not be loaded; placeholder icons are used. See the log file."), 20000);
     const int bs = m_settings.boardSize();
     if (m_board->sizeHint().width() != bs) {
         m_board->setPreferredSize(bs);

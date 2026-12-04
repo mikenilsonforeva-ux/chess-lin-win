@@ -95,6 +95,7 @@ ctest --preset linux-gcc-release -R perft   # только perft
 build/linux-gcc-release/tests/chess_tests "[perft]"   # напрямую, по тегу Catch2
 ```
 
+GUI-тесты (отдельный exe `chess_gui_tests`, платформа `offscreen`, CTest `gui_tests`): QRC, валидность SVG, 3 набора × 12 фигур, стартовая позиция (32 фигуры), ход, смена набора, закрытие.
 Теги: `[perft]`, `[fen]`, `[zobrist]`, `[position]`, `[movegen]`, `[san]`, `[uci]`, `[session]`, `[discovery]`, `[game]`, `[pgn]`, `[rav]`, `[eval]`, `[search]`, `[gui]`, `[config]`. Дополнительно CTest-тест `translations_complete`.
 Perft: startpos d1–5, Kiwipete, позиции 3–6 из CPW (в том числе зеркальная 4) — всё сходится с эталонными числами.
 
@@ -148,7 +149,7 @@ build\build_windows.bat Release deploy
 ## Наборы фигур
 
 `resources/pieces/{classic,minimalist,merida}/{wK..bP}.svg` — оригинальные силуэты проекта; генератор: `python3 tools/gen_pieces.py`
-(перезаписывает также `resources/app.qrc`). Любой файл можно подменить своим: положите `<exe>/resources/pieces/<набор>/<wK>.svg` — он имеет приоритет над встроенным (`AppPaths::resolveResource`).
+(перезаписывает также `resources/app.qrc`). Фигуры рисуются как растровые элементы из SVG (`PieceSet::pixmap`); если файл набора повреждён, берётся встроенный ресурс, а при его порче — запасной значок (диск с буквой) и запись в журнале (категория `gui`: имя фигуры и фактический путь). Любой файл можно подменить своим: положите `<exe>/resources/pieces/<набор>/<wK>.svg` — он имеет приоритет над встроенным (`AppPaths::resolveResource`).
 Новый набор целиком: добавьте его в `tools/gen_pieces.py` (или в `resources/pieces/` и `app.qrc`) и имя — в `PieceSet::availableSets()` и `SettingsDialog::retranslateUi`.
 
 ## Ручное тестирование

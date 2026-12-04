@@ -247,6 +247,10 @@
         <source>Toolbar</source>
         <translation>Панель инструментов</translation>
     </message>
+    <message>
+        <source>Some piece images could not be loaded; placeholder icons are used. See the log file.</source>
+        <translation>Не удалось загрузить часть изображений фигур; используются запасные значки. Подробности — в журнале.</translation>
+    </message>
 </context>
 <context>
     <name>chess::BuiltinEngine</name>

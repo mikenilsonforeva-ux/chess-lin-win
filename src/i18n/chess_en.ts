@@ -247,6 +247,10 @@
         <source>Toolbar</source>
         <translation type="unfinished">Toolbar</translation>
     </message>
+    <message>
+        <source>Some piece images could not be loaded; placeholder icons are used. See the log file.</source>
+        <translation type="unfinished">Some piece images could not be loaded; placeholder icons are used. See the log file.</translation>
+    </message>
 </context>
 <context>
     <name>chess::BuiltinEngine</name>

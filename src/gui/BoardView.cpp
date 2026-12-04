@@ -8,13 +8,14 @@
 #include <QGraphicsRectItem>
 #include <QGraphicsScene>
 #include <QGraphicsSimpleTextItem>
-#include <QGraphicsSvgItem>
+#include <QGraphicsPixmapItem>
 #include <QIcon>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainterPath>
-#include <QPointer>
 #include <QVariantAnimation>
+
+#include "config/Logging.h"
 
 #include <algorithm>
 #include <cmath>
@@ -54,7 +55,8 @@ BoardView::BoardView(QWidget *parent) : QGraphicsView(parent)
 
 BoardView::~BoardView()
 {
-    for (QVariantAnimation *a : m_animations)
+    const std::vector<QVariantAnimation *> anims = m_animations; // finished-лямбда меняет m_animations
+    for (QVariantAnimation *a : anims)
         a->stop();
 }
 
@@ -127,16 +129,47 @@ void BoardView::rebuildPieces()
         const Piece p = m_pos.pieceOn(s);
         if (p == NoPiece)
             continue;
-        auto *item = new QGraphicsSvgItem();
-        item->setSharedRenderer(m_pieces->renderer(p));
-        const double w = item->boundingRect().width();
-        item->setScale(w > 0 ? m_geo.cell() / w : 1.0);
-        item->setPos(originOf(s));
+        // Фигура — растровый элемент: картинку даёт PieceSet (SVG или запасной значок), так что
+        // элемент никогда не зависит от жизни QSvgRenderer и не бывает «пустым».
+        auto *item = new QGraphicsPixmapItem();
+        item->setTransformationMode(Qt::SmoothTransformation);
+        item->setShapeMode(QGraphicsPixmapItem::BoundingRectShape);
         item->setZValue(kPieceZ);
-        item->setCacheMode(QGraphicsItem::NoCache);
+        item->setPos(originOf(s));
         m_scene->addItem(item);
         m_pieceItems[std::size_t(s)] = item;
     }
+    applyPieceResolution();
+}
+
+int BoardView::piecePixelSize() const
+{
+    const double onScreen = m_geo.cell() * std::abs(transform().m11()) * devicePixelRatioF();
+    return std::clamp(int(std::ceil(onScreen)), 16, 1024);
+}
+
+void BoardView::applyPieceResolution()
+{
+    if (!m_pieces)
+        return;
+    const int px = piecePixelSize();
+    for (Square s = 0; s < 64; ++s) {
+        QGraphicsPixmapItem *item = m_pieceItems[std::size_t(s)];
+        if (!item)
+            continue;
+        const QPixmap pm = m_pieces->pixmap(m_pos.pieceOn(s), px);
+        item->setPixmap(pm);
+        item->setScale(m_geo.cell() / double(px));
+    }
+}
+
+int BoardView::pieceItemCount() const
+{
+    int n = 0;
+    for (const auto *item : m_pieceItems)
+        if (item && item->scene() == m_scene && !item->pixmap().isNull())
+            ++n;
+    return n;
 }
 
 void BoardView::updateHighlights()
@@ -262,7 +295,7 @@ void BoardView::animateTo(const std::array<Piece, 64> &oldBoard, Move lastMove)
             }
     }
     for (const Job &j : jobs) {
-        QGraphicsSvgItem *item = m_pieceItems[std::size_t(j.to)];
+        QGraphicsPixmapItem *item = m_pieceItems[std::size_t(j.to)];
         if (!item)
             continue;
         const QPointF from = originOf(j.from), to = originOf(j.to);
@@ -273,16 +306,14 @@ void BoardView::animateTo(const std::array<Piece, 64> &oldBoard, Move lastMove)
         anim->setStartValue(0.0);
         anim->setEndValue(1.0);
         anim->setEasingCurve(QEasingCurve::OutCubic);
-        QPointer<QGraphicsSvgItem> guard(item);
-        connect(anim, &QVariantAnimation::valueChanged, this, [guard, from, to](const QVariant &v) {
-            if (guard)
-                guard->setPos(from + (to - from) * v.toDouble());
+        // Элементы удаляются только в rebuildPieces(), где все анимации сперва останавливаются,
+        // поэтому сырой указатель здесь безопасен.
+        connect(anim, &QVariantAnimation::valueChanged, this, [item, from, to](const QVariant &v) {
+            item->setPos(from + (to - from) * v.toDouble());
         });
-        connect(anim, &QVariantAnimation::finished, this, [this, guard, to, anim] {
-            if (guard) {
-                guard->setPos(to);
-                guard->setZValue(kPieceZ);
-            }
+        connect(anim, &QVariantAnimation::finished, this, [this, item, to, anim] {
+            item->setPos(to);
+            item->setZValue(kPieceZ);
             m_animations.erase(std::remove(m_animations.begin(), m_animations.end(), anim), m_animations.end());
             anim->deleteLater();
         });
@@ -316,7 +347,21 @@ void BoardView::setPieceSet(const QString &name)
     const QString n = PieceSet::normalized(name);
     if (m_pieces && m_pieces->name() == n)
         return;
+    // Порядок важен: сначала убираем элементы сцены, потом меняем набор.
+    const std::vector<QVariantAnimation *> oldAnims = std::move(m_animations);
+    m_animations.clear();
+    for (QVariantAnimation *a : oldAnims) {
+        a->stop();
+        a->deleteLater();
+    }
+    m_dragItem = nullptr;
+    for (auto &item : m_pieceItems) {
+        delete item;
+        item = nullptr;
+    }
     m_pieces = std::make_unique<PieceSet>(n);
+    if (!m_pieces->isComplete())
+        qCWarning(lcGui) << "piece set" << n << "is incomplete:" << m_pieces->problems();
     rebuildPieces();
 }
 
@@ -338,6 +383,7 @@ void BoardView::resizeEvent(QResizeEvent *event)
 {
     QGraphicsView::resizeEvent(event);
     fitInView(m_scene->sceneRect(), Qt::KeepAspectRatio);
+    applyPieceResolution();
 }
 
 void BoardView::changeEvent(QEvent *event)
@@ -432,7 +478,7 @@ void BoardView::mouseReleaseEvent(QMouseEvent *event)
         return;
     }
     const Square from = m_dragFrom;
-    QGraphicsSvgItem *item = m_dragItem;
+    QGraphicsPixmapItem *item = m_dragItem;
     m_dragFrom = kNoSquare;
     m_dragItem = nullptr;
     if (item) {
