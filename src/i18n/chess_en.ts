@@ -574,5 +574,9 @@
         <source>Merida</source>
         <translation>Merida</translation>
     </message>
+    <message>
+        <source>Glossy</source>
+        <translation>Glossy</translation>
+    </message>
 </context>
 </TS>

@@ -5,6 +5,7 @@
 и перезаписывает resources/pieces.qrc. Запуск: python3 tools/gen_pieces.py
 """
 import os
+import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "resources")
 
@@ -59,16 +60,24 @@ def svg(set_name, color, letter):
             f'<g fill="{fill}" stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round">{body}</g>{deco}</svg>\n')
 
 def main():
+    qrc_only = "--qrc-only" in sys.argv
     files = []
     for s in STYLES:
         d = os.path.join(ROOT, "pieces", s)
         os.makedirs(d, exist_ok=True)
+        if qrc_only:
+            continue
         for c in "wb":
             for l in "KQRBNP":
                 name = f"{c}{l}.svg"
                 with open(os.path.join(d, name), "w", encoding="utf-8") as f:
                     f.write(svg(s, c, l))
-                files.append(f"pieces/{s}/{name}")
+    # В qrc попадают все наборы из resources/pieces (в т.ч. растровые, нарезанные slice_pieces.py).
+    pdir = os.path.join(ROOT, "pieces")
+    for set_name in sorted(os.listdir(pdir)):
+        for fn in sorted(os.listdir(os.path.join(pdir, set_name))):
+            if fn.endswith(".svg"):
+                files.append(f"pieces/{set_name}/{fn}")
     # Дополнительный qrc, подключаемый из app.qrc нельзя; поэтому пишем список для app.qrc.
     qrc = ['<RCC>', '    <qresource prefix="/">']
     qrc += [f"        <file>{f}</file>" for f in files]

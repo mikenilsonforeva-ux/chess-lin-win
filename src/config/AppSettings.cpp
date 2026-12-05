@@ -12,7 +12,7 @@ namespace {
 
 const QStringList kLanguages = {QStringLiteral("ru"), QStringLiteral("en")};
 const QStringList kPieceSets = {QStringLiteral("classic"), QStringLiteral("minimalist"),
-                                QStringLiteral("merida")};
+                                QStringLiteral("merida"), QStringLiteral("glossy")};
 
 QString toJson(const QJsonValue &v)
 {

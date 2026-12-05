@@ -29,7 +29,7 @@ QString describeResources()
 
 QStringList PieceSet::availableSets()
 {
-    return {QStringLiteral("classic"), QStringLiteral("minimalist"), QStringLiteral("merida")};
+    return {QStringLiteral("classic"), QStringLiteral("minimalist"), QStringLiteral("merida"), QStringLiteral("glossy")};
 }
 
 QString PieceSet::normalized(const QString &name)

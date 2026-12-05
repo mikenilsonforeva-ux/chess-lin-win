@@ -1,41 +1,53 @@
 <RCC>
     <qresource prefix="/">
-        <file>pieces/classic/wK.svg</file>
-        <file>pieces/classic/wQ.svg</file>
-        <file>pieces/classic/wR.svg</file>
-        <file>pieces/classic/wB.svg</file>
-        <file>pieces/classic/wN.svg</file>
-        <file>pieces/classic/wP.svg</file>
-        <file>pieces/classic/bK.svg</file>
-        <file>pieces/classic/bQ.svg</file>
-        <file>pieces/classic/bR.svg</file>
         <file>pieces/classic/bB.svg</file>
+        <file>pieces/classic/bK.svg</file>
         <file>pieces/classic/bN.svg</file>
         <file>pieces/classic/bP.svg</file>
-        <file>pieces/merida/wK.svg</file>
-        <file>pieces/merida/wQ.svg</file>
-        <file>pieces/merida/wR.svg</file>
-        <file>pieces/merida/wB.svg</file>
-        <file>pieces/merida/wN.svg</file>
-        <file>pieces/merida/wP.svg</file>
-        <file>pieces/merida/bK.svg</file>
-        <file>pieces/merida/bQ.svg</file>
-        <file>pieces/merida/bR.svg</file>
+        <file>pieces/classic/bQ.svg</file>
+        <file>pieces/classic/bR.svg</file>
+        <file>pieces/classic/wB.svg</file>
+        <file>pieces/classic/wK.svg</file>
+        <file>pieces/classic/wN.svg</file>
+        <file>pieces/classic/wP.svg</file>
+        <file>pieces/classic/wQ.svg</file>
+        <file>pieces/classic/wR.svg</file>
+        <file>pieces/glossy/bB.svg</file>
+        <file>pieces/glossy/bK.svg</file>
+        <file>pieces/glossy/bN.svg</file>
+        <file>pieces/glossy/bP.svg</file>
+        <file>pieces/glossy/bQ.svg</file>
+        <file>pieces/glossy/bR.svg</file>
+        <file>pieces/glossy/wB.svg</file>
+        <file>pieces/glossy/wK.svg</file>
+        <file>pieces/glossy/wN.svg</file>
+        <file>pieces/glossy/wP.svg</file>
+        <file>pieces/glossy/wQ.svg</file>
+        <file>pieces/glossy/wR.svg</file>
         <file>pieces/merida/bB.svg</file>
+        <file>pieces/merida/bK.svg</file>
         <file>pieces/merida/bN.svg</file>
         <file>pieces/merida/bP.svg</file>
-        <file>pieces/minimalist/wK.svg</file>
-        <file>pieces/minimalist/wQ.svg</file>
-        <file>pieces/minimalist/wR.svg</file>
-        <file>pieces/minimalist/wB.svg</file>
-        <file>pieces/minimalist/wN.svg</file>
-        <file>pieces/minimalist/wP.svg</file>
-        <file>pieces/minimalist/bK.svg</file>
-        <file>pieces/minimalist/bQ.svg</file>
-        <file>pieces/minimalist/bR.svg</file>
+        <file>pieces/merida/bQ.svg</file>
+        <file>pieces/merida/bR.svg</file>
+        <file>pieces/merida/wB.svg</file>
+        <file>pieces/merida/wK.svg</file>
+        <file>pieces/merida/wN.svg</file>
+        <file>pieces/merida/wP.svg</file>
+        <file>pieces/merida/wQ.svg</file>
+        <file>pieces/merida/wR.svg</file>
         <file>pieces/minimalist/bB.svg</file>
+        <file>pieces/minimalist/bK.svg</file>
         <file>pieces/minimalist/bN.svg</file>
         <file>pieces/minimalist/bP.svg</file>
+        <file>pieces/minimalist/bQ.svg</file>
+        <file>pieces/minimalist/bR.svg</file>
+        <file>pieces/minimalist/wB.svg</file>
+        <file>pieces/minimalist/wK.svg</file>
+        <file>pieces/minimalist/wN.svg</file>
+        <file>pieces/minimalist/wP.svg</file>
+        <file>pieces/minimalist/wQ.svg</file>
+        <file>pieces/minimalist/wR.svg</file>
         <file>icons/app.svg</file>
     </qresource>
     <!-- Локализация (:/i18n/chess_*.qm) добавляется автоматически

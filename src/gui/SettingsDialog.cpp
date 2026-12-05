@@ -110,6 +110,7 @@ void SettingsDialog::retranslateUi()
         if (id == QLatin1String("classic")) title = tr("Classic");
         else if (id == QLatin1String("minimalist")) title = tr("Minimalist");
         else if (id == QLatin1String("merida")) title = tr("Merida");
+        else if (id == QLatin1String("glossy")) title = tr("Glossy");
         m_sets->item(i)->setText(title);
     }
 }
